@@ -1,9 +1,9 @@
-package cl.duoc.sellocraft.sellocraft;
+package app;
 
 import javafx.application.Application;
 
 public class Launcher {
     public static void main(String[] args) {
-        Application.launch(HelloApplication.class, args);
+        Application.launch(App.class, args);
     }
 }
