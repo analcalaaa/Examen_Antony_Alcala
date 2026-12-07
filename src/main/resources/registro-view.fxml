@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="TOP_CENTER" prefHeight="650.0" prefWidth="686.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+
+        <Label text="Registro de órdenes">
+            <font>
+                <Font size="22.0" />
+            </font>
+        </Label>
+
+        <Label text="Datos de la orden">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+
+        <HBox alignment="CENTER" spacing="10.0">
+            <children>
+                <Label prefWidth="130.0" text="Código" />
+                <TextField fx:id="txtCodigo" prefWidth="300.0" />
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="10.0">
+            <children>
+                <Label prefWidth="130.0" text="Descripción" />
+                <TextField fx:id="txtDescripcion" prefWidth="300.0" />
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="10.0">
+            <children>
+                <Label prefWidth="130.0" text="Cantidad" />
+                <TextField fx:id="txtCantidad" prefWidth="300.0" />
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="10.0">
+            <children>
+                <Label prefWidth="130.0" text="Estado" />
+                <ComboBox fx:id="cmbEstado" prefWidth="300.0" />
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="10.0">
+            <children>
+                <Label prefWidth="130.0" text="Tipo de sello" />
+                <ComboBox fx:id="cmbTipo" prefWidth="300.0" />
+            </children>
+        </HBox>
+
+        <Label text="Datos del comprador">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+
+        <HBox alignment="CENTER" prefHeight="25.0" prefWidth="607.0" spacing="10.0">
+            <children>
+                <Label prefWidth="130.0" text="Código comprador" />
+                <TextField fx:id="txtCodigoComprador" prefWidth="300.0" />
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="10.0">
+            <children>
+                <Label prefWidth="130.0" text="Nombre" />
+                <TextField fx:id="txtNombre" prefWidth="300.0" />
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="10.0">
+            <children>
+                <Label prefWidth="130.0" text="Correo" />
+                <TextField fx:id="txtCorreo" prefWidth="300.0" />
+            </children>
+        </HBox>
+
+        <Label text="Características del sello">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+
+        <VBox fx:id="panelManual" spacing="10.0">
+            <children>
+                <HBox alignment="CENTER" spacing="10.0">
+                    <children>
+                        <Label prefWidth="130.0" text="Caracteres" />
+                        <TextField fx:id="txtCaracteres" prefWidth="300.0" />
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER" spacing="10.0">
+                    <children>
+                        <Label prefWidth="130.0" text="Material" />
+                        <ComboBox fx:id="cmbMaterial" prefWidth="300.0" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <VBox fx:id="panelAutomatico" spacing="10.0">
+            <children>
+                <HBox alignment="CENTER" spacing="10.0">
+                    <children>
+                        <Label prefWidth="130.0" text="Tamaño" />
+                        <ComboBox fx:id="cmbTamaño" prefWidth="300.0" />
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER" spacing="10.0">
+                    <children>
+                        <Label prefWidth="130.0" text="Tinta" />
+                        <ComboBox fx:id="cmbTinta" prefWidth="300.0" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <HBox alignment="CENTER" prefHeight="50.0" spacing="15.0">
+            <children>
+                <Button fx:id="btnGuardar" mnemonicParsing="false" prefWidth="100.0" text="Guardar" />
+                <Button fx:id="btnCancelar" mnemonicParsing="false" prefWidth="100.0" text="Cancelar" />
+            </children>
+        </HBox>
+
+    </children>
+</VBox>
