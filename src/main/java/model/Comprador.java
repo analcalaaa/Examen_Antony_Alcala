@@ -1,6 +1,7 @@
 package model;
 
 public class Comprador {
+
     private String codigo;
     private String nombre;
     private String correo;
