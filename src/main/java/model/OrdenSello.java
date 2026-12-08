@@ -51,4 +51,19 @@ public abstract class OrdenSello {
     }
 
     public abstract double calcularValor();
+    public String getNombreComprador() {
+        return comprador.getNombre();
+    }
+
+    public String getTipo() {
+        if (this instanceof SelloManual) {
+            return "Manual";
+        } else {
+            return "Automatico";
+        }
+    }
+
+    public double getValor() {
+        return calcularValor();
+    }
 }
