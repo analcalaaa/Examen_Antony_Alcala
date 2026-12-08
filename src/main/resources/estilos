@@ -1,0 +1,51 @@
+.pendiente {
+    -fx-background-color: #fff3cd;
+}
+
+.en-proceso {
+    -fx-background-color: #cfe2ff;
+}
+
+.finalizada {
+    -fx-background-color: #d1e7dd;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #3478c0;
+}
+.root {
+    -fx-background-color: #f4f4f4;
+    -fx-font-family: "Arial";
+    -fx-font-size: 13px;
+}
+
+.button {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 15px;
+}
+
+.button:hover {
+    -fx-background-color: #46627f;
+}
+
+.text-field {
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #cccccc;
+}
+
+.combo-box {
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #cccccc;
+}
+
+.table-view {
+    -fx-border-color: #cccccc;
+}
+
+.table-view .column-header {
+    -fx-background-color: #e0e0e0;
+}

@@ -14,6 +14,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.stage.Modality;
+import javafx.util.Callback;
 
 public class MainController {
 
@@ -91,7 +92,8 @@ public class MainController {
                                 String anterior, String nuevo) {
                 buscarOrdenes();
             }
-        });
+
+        });configurarColores();
     }
 
     public void configurarRepositorios(
@@ -222,5 +224,40 @@ public class MainController {
                 alerta.showAndWait();
             }
         }
+    }
+    private void configurarColores() {
+
+        tblOrdenes.setRowFactory(
+                new Callback<TableView<OrdenSello>, TableRow<OrdenSello>>() {
+
+                    @Override
+                    public TableRow<OrdenSello> call(TableView<OrdenSello> tabla) {
+
+                        return new TableRow<OrdenSello>() {
+
+                            @Override
+                            protected void updateItem(OrdenSello orden, boolean vacia) {
+
+                                super.updateItem(orden, vacia);
+
+                                getStyleClass().removeAll(
+                                        "pendiente", "en-proceso", "finalizada");
+
+                                if (!vacia && orden != null) {
+
+                                    if ("Pendiente".equals(orden.getEstado())) {
+                                        getStyleClass().add("pendiente");
+
+                                    } else if ("En proceso".equals(orden.getEstado())) {
+                                        getStyleClass().add("en-proceso");
+
+                                    } else if ("Finalizada".equals(orden.getEstado())) {
+                                        getStyleClass().add("finalizada");
+                                    }
+                                }
+                            }
+                        };
+                    }
+                });
     }
 }
