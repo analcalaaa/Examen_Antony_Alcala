@@ -4,7 +4,8 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox alignment="TOP_CENTER" prefHeight="650.0" prefWidth="686.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<VBox alignment="TOP_CENTER" prefHeight="650.0" prefWidth="686.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="controller.RegistroController">
     <children>
 
         <Label text="Registro de órdenes">
@@ -50,7 +51,7 @@
         <HBox alignment="CENTER" spacing="10.0">
             <children>
                 <Label prefWidth="130.0" text="Tipo de sello" />
-                <ComboBox fx:id="cmbTipo" prefWidth="300.0" />
+                <ComboBox fx:id="cmbTipo" onAction="#cambiarTipo" prefWidth="300.0"/>
             </children>
         </HBox>
 
@@ -125,8 +126,10 @@
 
         <HBox alignment="CENTER" prefHeight="50.0" spacing="15.0">
             <children>
-                <Button fx:id="btnGuardar" mnemonicParsing="false" prefWidth="100.0" text="Guardar" />
-                <Button fx:id="btnCancelar" mnemonicParsing="false" prefWidth="100.0" text="Cancelar" />
+                <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#guardarOrden" prefWidth="100.0" text="Guardar" />
+                <Button fx:id="btnCancelar" mnemonicParsing="false"
+                        onAction="#cancelar" prefWidth="100.0"
+                        text="Cancelar" />
             </children>
         </HBox>
 

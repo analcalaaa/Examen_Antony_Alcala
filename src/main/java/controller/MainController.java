@@ -10,6 +10,10 @@ import javafx.beans.value.ObservableValue;
 import model.OrdenSello;
 import repository.OrdenSelloRepository;
 import repository.CompradorRepository;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.stage.Modality;
 
 public class MainController {
 
@@ -115,6 +119,103 @@ public class MainController {
         if (ordenRepository != null) {
             try {
                 ordenes.setAll(ordenRepository.listar(txtBuscar.getText()));
+            } catch (Exception e) {
+                Alert alerta = new Alert(Alert.AlertType.ERROR);
+                alerta.setContentText(e.getMessage());
+                alerta.showAndWait();
+            }
+        }
+    }
+    @FXML
+    private void eliminarOrden() {
+
+        OrdenSello seleccionada =
+                tblOrdenes.getSelectionModel().getSelectedItem();
+
+        if (seleccionada == null) {
+            Alert alerta = new Alert(Alert.AlertType.WARNING);
+            alerta.setContentText("Debe seleccionar una orden");
+            alerta.showAndWait();
+        } else {
+            Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+            confirmacion.setTitle("Eliminar orden");
+            confirmacion.setContentText("¿Desea eliminar la orden seleccionada?");
+            confirmacion.showAndWait();
+
+            if (confirmacion.getResult() == ButtonType.OK) {
+                try {
+                    ordenRepository.eliminar(seleccionada.getCodigo());
+                    buscarOrdenes();
+                } catch (Exception e) {
+                    Alert alerta = new Alert(Alert.AlertType.ERROR);
+                    alerta.setContentText(e.getMessage());
+                    alerta.showAndWait();
+                }
+            }
+        }
+    }
+    @FXML
+    private void registrarOrden() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/registro-view.fxml"));
+
+            Scene scene = new Scene(loader.load());
+
+            RegistroController controller = loader.getController();
+
+            controller.configurarRepositorios(
+                    ordenRepository, compradorRepository);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Registrar orden");
+            ventana.setScene(scene);
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.showAndWait();
+
+            buscarOrdenes();
+
+        } catch (Exception e) {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setContentText(e.getMessage());
+            alerta.showAndWait();
+        }
+    }
+    @FXML
+    private void editarOrden() {
+
+        OrdenSello seleccionada =
+                tblOrdenes.getSelectionModel().getSelectedItem();
+
+        if (seleccionada == null) {
+
+            Alert alerta = new Alert(Alert.AlertType.WARNING);
+            alerta.setContentText("Debe seleccionar una orden");
+            alerta.showAndWait();
+
+        } else {
+
+            try {
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/registro-view.fxml"));
+
+                Scene scene = new Scene(loader.load());
+
+                RegistroController controller = loader.getController();
+
+                controller.configurarRepositorios(
+                        ordenRepository, compradorRepository);
+
+                controller.cargarOrden(seleccionada);
+
+                Stage ventana = new Stage();
+                ventana.setTitle("Editar orden");
+                ventana.setScene(scene);
+                ventana.initModality(Modality.APPLICATION_MODAL);
+                ventana.showAndWait();
+
+                buscarOrdenes();
+
             } catch (Exception e) {
                 Alert alerta = new Alert(Alert.AlertType.ERROR);
                 alerta.setContentText(e.getMessage());
