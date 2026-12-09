@@ -239,4 +239,24 @@ public class RegistroController {
         txtCodigo.setEditable(false);
         cmbTipo.setDisable(true);
     }
+    @FXML
+    private void buscarComprador() {
+        try {
+            String codigo = txtCodigoComprador.getText().trim();
+            Comprador comprador = compradorRepository.buscarPorCodigo(codigo);
+
+            if (comprador != null) {
+                txtNombre.setText(comprador.getNombre());
+                txtCorreo.setText(comprador.getCorreo());
+            } else {
+                txtNombre.clear();
+                txtCorreo.clear();
+            }
+
+        } catch (Exception e) {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setContentText(e.getMessage());
+            alerta.showAndWait();
+        }
+    }
 }

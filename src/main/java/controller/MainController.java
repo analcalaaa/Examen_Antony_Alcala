@@ -120,7 +120,14 @@ public class MainController {
     private void buscarOrdenes() {
         if (ordenRepository != null) {
             try {
-                ordenes.setAll(ordenRepository.listar(txtBuscar.getText()));
+                String busqueda = txtBuscar.getText().trim();
+
+                if (busqueda.isEmpty()) {
+                    ordenes.setAll(ordenRepository.listar());
+                } else {
+                    ordenes.setAll(ordenRepository.listar(busqueda));
+                }
+
             } catch (Exception e) {
                 Alert alerta = new Alert(Alert.AlertType.ERROR);
                 alerta.setContentText(e.getMessage());
